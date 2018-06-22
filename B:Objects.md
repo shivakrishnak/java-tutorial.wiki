@@ -104,3 +104,48 @@ Options opts = ctxt.getOptions();
 File scratchDir = opts.getScratchDir();
 final String outputDir = scratchDir.getAbsolutePath();
 ````
+
+### Data Transfer Objects
+The quintessential form of a data structure is a class with public variables and no functions.
+This is sometimes called a data transfer object, or DTO. DTOs are very useful structures,
+especially when communicating with databases or parsing messages from sockets,
+and so on. They often become the first in a series of translation stages that convert raw data
+in a database into objects in the application code.
+````
+
+public class Address {
+	private String street;
+	private String streetExtra;
+	private String city;
+	private String state;
+	private String zip;
+	public Address(String street, String streetExtra,
+	String city, String state, String zip) {
+		this.street = street;
+		this.streetExtra = streetExtra;
+		this.city = city;
+		this.state = state;
+		this.zip = zip;
+	}
+	public String getStreet() {
+		return street;
+	}
+	public String getStreetExtra() {
+		return streetExtra;
+	}
+	public String getCity() {
+		return city;
+	}
+}
+````
+**Conclusion**
+Objects expose behavior and hide data. This makes it easy to add new kinds of objects
+without changing existing behaviors. It also makes it hard to add new behaviors to existing
+objects. Data structures expose data and have no significant behavior. This makes it easy to
+add new behaviors to existing data structures but makes it hard to add new data structures
+to existing functions.
+In any given system we will sometimes want the flexibility to add new data types, and
+so we prefer objects for that part of the system. Other times we will want the flexibility to
+add new behaviors, and so in that part of the system we prefer data types and procedures.
+Good software developers understand these issues without prejudice and choose the
+approach that is best for the job at hand.
