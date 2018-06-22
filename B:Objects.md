@@ -69,6 +69,38 @@ public class Rectangle implements Shape {
 _Procedural code (code using data structures) makes it easy to add new functions without
 changing the existing data structures. OO code, on the other hand, makes it easy to add
 new classes without changing existing functions._
+
 The complement is also true:
+
 _Procedural code makes it hard to add new data structures because all the functions must
 change. OO code makes it hard to add new functions because all the classes must change._
+
+### The Law of Demeter
+There is a well-known heuristic called the Law of Demeter2 that says a module should not
+know about the innards of the objects it manipulates. As we saw in the last section, objects
+hide their data and expose operations. This means that an object should not expose its
+internal structure through accessors because to do so is to expose, rather than to hide, its
+internal structure.
+More precisely, the Law of Demeter says that a method f of a class C should only call
+the methods of these:
+* C
+* An object created by f
+* An object passed as an argument to f
+* An object held in an instance variable of C
+
+The method should not invoke methods on objects that are returned by any of the
+allowed functions. In other words, talk to friends, not to strangers.
+The following code3 appears to violate the Law of Demeter (among other things)
+because it calls the getScratchDir() function on the return value of getOptions() and then
+calls getAbsolutePath() on the return value of getScratchDir().
+````final String outputDir = ctxt.getOptions().getScratchDir().getAbsolutePath(); ````
+
+This kind of code is often called a train wreck because it look like a bunch of coupled train
+cars. Chains of calls like this are generally considered to be sloppy style and should be
+avoided
+
+````
+Options opts = ctxt.getOptions();
+File scratchDir = opts.getScratchDir();
+final String outputDir = scratchDir.getAbsolutePath();
+````
