@@ -131,3 +131,7 @@ _Inheriting Constructors_: A subclass inherits all the members (fields, methods,
 
 _Private member inheritance_: A subclass does not inherit the private members of its parent class. However, if the superclass has public or protected methods(like getters and setters) for accessing its private fields, these can also be used by the subclass.
 
+#### Boxing and Unboxing
+* Converting a primitive value into an instance of a wrapper type is called boxing in Java
+* The reverse action—taking an instance of a wrapper and retrieving the primitive value—is called unboxing
+* The automatic boxing and unboxing is known as autoboxing.
