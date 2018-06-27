@@ -42,6 +42,9 @@
   1. State - **Object stores its state in fields(variables)**
   2. Behavior - **Exposes its behavior through methods(functions)**
 
+**The phrase “passing an object” is short for “passing a reference to an object.” In Groovy and Java alike, only
+references are passed as arguments: objects themselves are never passed.**
+
 ### Abstraction
 - It is a concept of hiding the internal details and describing things in simple terms, to show functionality to user.
 - We use abstract classes and interfaces to achieve abstraction
