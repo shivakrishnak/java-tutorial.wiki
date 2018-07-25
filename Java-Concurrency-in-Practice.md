@@ -9,8 +9,8 @@
 
 ### Important
 If multiple threads access the same mutable state variable without appropriate synchronization, your program is broken. There are three ways to fix it:
-• Don’t share the state variable across threads;
-• Make the state variable immutable; or
-• Use synchronization whenever accessing the state variable.
+* Don’t share the state variable across threads;
+* Make the state variable immutable; or
+* Use synchronization whenever accessing the state variable.
 
 **It is far easier to design a class to be thread-safe than to retrofit it for thread safety later**
