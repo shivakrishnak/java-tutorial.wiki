@@ -48,10 +48,9 @@ references are passed as arguments: objects themselves are never passed.**
 ### Abstraction
 - It is a concept of hiding the internal details and describing things in simple terms, to show functionality to user.
 - We use abstract classes and interfaces to achieve abstraction
-For example, people do not think of a car as a set of tens of thousands of individual parts. They think of it as a well-defined object with its own
-unique behavior.
-0 to 100% abstraction - abstract classes
-100% abstraction - interfaces
+For example, people do not think of a car as a set of tens of thousands of individual parts. They think of it as a well-defined object with its own unique behavior.
+* 0 to 100% abstraction - abstract classes
+* 100% abstraction - interfaces
 
 - Abstraction focus on _what the object_ does instead of _how it does_
 - Shows only relevant data and hide unnecessary details of an object from the user
